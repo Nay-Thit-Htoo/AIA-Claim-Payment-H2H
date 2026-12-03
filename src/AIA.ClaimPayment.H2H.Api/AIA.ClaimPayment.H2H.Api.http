@@ -1,0 +1,6 @@
+@AIA.ClaimPayment.H2H.Api_HostAddress = http://localhost:5089
+
+GET {{AIA.ClaimPayment.H2H.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
