@@ -5,6 +5,7 @@
     <Project Path="src/AIA.ClaimPayment.H2H.Domain/AIA.ClaimPayment.H2H.Domain.csproj" />
     <Project Path="src/AIA.ClaimPayment.H2H.Infrastructure/AIA.ClaimPayment.H2H.Infrastructure.csproj" />
     <Project Path="src/AIA.ClaimPayment.H2H.Repository/AIA.ClaimPayment.H2H.Repository.csproj" />
+    <Project Path="src/AIA.ClaimPayment.H2H.Scheduler/AIA.ClaimPayment.H2H.Scheduler.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/AIA.ClaimPayment.H2H.Tests.Integration/AIA.ClaimPayment.H2H.Tests.Integration.csproj" />

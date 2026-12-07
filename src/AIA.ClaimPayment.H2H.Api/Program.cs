@@ -2,6 +2,9 @@ using AIA.ClaimPayment.H2H.Api.Middleware;
 using AIA.ClaimPayment.H2H.Application;
 using AIA.ClaimPayment.H2H.Infrastructure;
 using AIA.ClaimPayment.H2H.Repository;
+using AIA.ClaimPayment.H2H.Scheduler;
+using Hangfire;
+using Hangfire.Dashboard;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using Serilog;
@@ -85,6 +88,8 @@ builder.Services.AddInfrastructureService(builder.Configuration);
 
 builder.Services.AddApplicationService(builder.Configuration);
 
+builder.Services.AddSchedulerService(builder.Configuration);
+
 var app = builder.Build();
 
 // Configure middleware pipeline
@@ -107,5 +112,15 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
+
+// Initialize scheduler jobs from ConfigSetting table
+await app.Services.InitializeSchedulerJobsAsync();
+
+// Enable Hangfire dashboard with Basic Auth
+var hangfireAuthFilter = app.Services.GetRequiredService<AIA.ClaimPayment.H2H.Scheduler.HangfireDashboardAuthorizationFilter>();
+app.UseHangfireDashboard("/hangfire", new DashboardOptions
+{
+    Authorization = new[] { hangfireAuthFilter }
+});
 
 app.Run();
