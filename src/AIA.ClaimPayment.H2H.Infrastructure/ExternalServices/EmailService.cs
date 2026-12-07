@@ -15,13 +15,13 @@ public class EmailService : IEmailService
     private readonly string _smtpPass;
     private readonly bool _useSsl;
 
-    public EmailService(string smtpHost, int smtpPort, string smtpUser, string smtpPass, bool useSsl = true)
+    public EmailService(IConfigSettingService configSettingService)
     {
-        _smtpHost = smtpHost;
-        _smtpPort = smtpPort;
-        _smtpUser = smtpUser;
-        _smtpPass = smtpPass;
-        _useSsl = useSsl;
+        _smtpHost = configSettingService.GetValue("Smtp:Host") ?? "localhost";
+        _smtpPort = configSettingService.GetValue<int>("Smtp:Port");
+        _smtpUser = configSettingService.GetValue("Smtp:Username") ?? string.Empty;
+        _smtpPass = configSettingService.GetValue("Smtp:Password") ?? string.Empty;
+        _useSsl = configSettingService.GetValue<bool>("Smtp:UseSsl");
     }
 
     public async Task SendAsync(string recipientEmail, string ccEmail, string subject, string body, string operationName, CancellationToken ct = default)

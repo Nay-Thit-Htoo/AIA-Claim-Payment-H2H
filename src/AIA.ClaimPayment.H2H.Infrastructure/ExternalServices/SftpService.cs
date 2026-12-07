@@ -14,13 +14,13 @@ public class SftpService : ISftpService
     private readonly string _privateKeyPath;
     private readonly string _remoteDirectory;
 
-    public SftpService(string host, int port, string username, string privateKeyPath, string remoteDirectory)
+    public SftpService(IConfigSettingService configSettingService)
     {
-        _host = host;
-        _port = port;
-        _username = username;
-        _privateKeyPath = privateKeyPath;
-        _remoteDirectory = remoteDirectory;
+        _host = configSettingService.GetValue("Sftp:Host") ?? "localhost";
+        _port = configSettingService.GetValue<int>("Sftp:Port");
+        _username = configSettingService.GetValue("Sftp:Username") ?? string.Empty;
+        _privateKeyPath = configSettingService.GetValue("Sftp:PrivateKeyPath") ?? string.Empty;
+        _remoteDirectory = configSettingService.GetValue("Sftp:RemoteDirectory") ?? "/";
     }
 
     public async Task UploadAsync(Stream fileStream, string remotePath, string operationName, CancellationToken ct = default)

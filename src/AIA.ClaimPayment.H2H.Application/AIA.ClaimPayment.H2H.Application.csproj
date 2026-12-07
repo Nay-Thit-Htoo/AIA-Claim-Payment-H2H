@@ -2,6 +2,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\AIA.ClaimPayment.H2H.Domain\AIA.ClaimPayment.H2H.Domain.csproj" />
+    <ProjectReference Include="..\AIA.ClaimPayment.H2H.Infrastructure\AIA.ClaimPayment.H2H.Infrastructure.csproj" />
     <ProjectReference Include="..\AIA.ClaimPayment.H2H.Repository\AIA.ClaimPayment.H2H.Repository.csproj" />
   </ItemGroup>
 

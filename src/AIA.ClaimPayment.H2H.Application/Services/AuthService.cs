@@ -1,14 +1,7 @@
 using AIA.ClaimPayment.H2H.Domain.DTOs;
-using AIA.ClaimPayment.H2H.Domain.Entities;
 using AIA.ClaimPayment.H2H.Domain.Enums;
 using AIA.ClaimPayment.H2H.Domain.Exceptions;
 using AIA.ClaimPayment.H2H.Domain.Interfaces;
-using AIA.ClaimPayment.H2H.Repository;
-using Microsoft.EntityFrameworkCore;
-using System.IdentityModel.Tokens.Jwt;
-using System.Security.Claims;
-using System.Text;
-using Microsoft.IdentityModel.Tokens;
 
 namespace AIA.ClaimPayment.H2H.Application.Services;
 
