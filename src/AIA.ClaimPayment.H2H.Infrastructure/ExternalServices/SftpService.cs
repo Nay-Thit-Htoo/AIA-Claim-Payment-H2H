@@ -8,27 +8,38 @@ namespace AIA.ClaimPayment.H2H.Infrastructure.ExternalServices;
 
 public class SftpService : ISftpService
 {
+    private readonly string _connectionId;
     private readonly string _host;
     private readonly int _port;
     private readonly string _username;
-    private readonly string _privateKeyPath;
+    private readonly string _password;
+    private readonly string _publicKeyPath;
     private readonly string _remoteDirectory;
 
     public SftpService(IConfigSettingService configSettingService)
     {
-        _host = configSettingService.GetValue("Sftp:Host") ?? "localhost";
+        _connectionId = configSettingService.GetValue("Sftp:ConnectionId") ?? string.Empty;
+        _host = configSettingService.GetValue("Sftp:ServerFQDN") ?? "localhost";
         _port = configSettingService.GetValue<int>("Sftp:Port");
         _username = configSettingService.GetValue("Sftp:Username") ?? string.Empty;
-        _privateKeyPath = configSettingService.GetValue("Sftp:PrivateKeyPath") ?? string.Empty;
+        _password = configSettingService.GetValue("Sftp:ConnectionPassword") ?? string.Empty;
+        _publicKeyPath = configSettingService.GetValue("Sftp:PublicKeyPath") ?? string.Empty;
         _remoteDirectory = configSettingService.GetValue("Sftp:RemoteDirectory") ?? "/";
     }
+
+    public string ConnectionId => _connectionId;
+    public string ServerFQDN => _host;
+    public int Port => _port;
 
     public async Task UploadAsync(Stream fileStream, string remotePath, string operationName, CancellationToken ct = default)
     {
         try
         {
-            var keyFile = new PrivateKeyFile(_privateKeyPath);
-            var authMethods = new List<AuthenticationMethod> { new PrivateKeyAuthenticationMethod(_username, keyFile) };
+            var authMethods = new List<AuthenticationMethod>
+            {
+                new PasswordAuthenticationMethod(_username, _password)
+            };
+
             var connectionInfo = new ConnectionInfo(_host, _port, _username, authMethods.ToArray());
 
             using var client = new SftpClient(connectionInfo);
@@ -45,11 +56,12 @@ public class SftpService : ISftpService
 
             client.Disconnect();
 
-            Log.Information("SFTP upload completed for operation: {OperationName}, RemotePath: {RemotePath}", operationName, fullRemotePath);
+            Log.Information("SFTP upload completed for operation: {OperationName}, RemotePath: {RemotePath}, ConnectionId: {ConnectionId}",
+                operationName, fullRemotePath, _connectionId);
         }
         catch (Exception ex)
         {
-            Log.Error(ex, "SFTP upload failed for operation: {OperationName}", operationName);
+            Log.Error(ex, "SFTP upload failed for operation: {OperationName}, ConnectionId: {ConnectionId}", operationName, _connectionId);
             throw;
         }
     }
@@ -58,8 +70,11 @@ public class SftpService : ISftpService
     {
         try
         {
-            var keyFile = new PrivateKeyFile(_privateKeyPath);
-            var authMethods = new List<AuthenticationMethod> { new PrivateKeyAuthenticationMethod(_username, keyFile) };
+            var authMethods = new List<AuthenticationMethod>
+            {
+                new PasswordAuthenticationMethod(_username, _password)
+            };
+
             var connectionInfo = new ConnectionInfo(_host, _port, _username, authMethods.ToArray());
 
             using var client = new SftpClient(connectionInfo);

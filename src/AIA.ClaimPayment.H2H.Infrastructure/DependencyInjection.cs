@@ -2,6 +2,7 @@ using AIA.ClaimPayment.H2H.Domain.Interfaces;
 using AIA.ClaimPayment.H2H.Infrastructure.ExternalServices;
 using AIA.ClaimPayment.H2H.Infrastructure.Hangfire;
 using AIA.ClaimPayment.H2H.Infrastructure.Policies;
+using AIA.ClaimPayment.H2H.Repository;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -23,6 +24,12 @@ public static class DependencyInjection
         services.AddSingleton<IPgpService>(sp => new PgpService());
 
         services.AddScoped<IEmailService, EmailService>();
+
+        // Report transfer service
+        services.AddScoped<IReportTransferService, ReportTransferService>();
+
+        // Notification service
+        services.AddScoped<INotificationService, NotificationService>();
 
         return services;
     }

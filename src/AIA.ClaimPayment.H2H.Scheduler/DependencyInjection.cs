@@ -1,3 +1,4 @@
+using AIA.ClaimPayment.H2H.Application.Services;
 using AIA.ClaimPayment.H2H.Domain.Interfaces;
 using AIA.ClaimPayment.H2H.Repository;
 using Hangfire;
@@ -55,23 +56,37 @@ public static class DependencyInjection
     }
 }
 
-// Simple job implementations - these will be expanded with actual logic
+// Job implementations - delegate to Application/Infrastructure services via DI
 public class SftpReportTransferJob : ISftpReportTransferJob
 {
-    public Task ExecuteAsync()
+    private readonly IReportTransferService _reportTransferService;
+
+    public SftpReportTransferJob(IReportTransferService reportTransferService)
+    {
+        _reportTransferService = reportTransferService;
+    }
+
+    public async Task ExecuteAsync()
     {
         Log.Information("SftpReportTransferJob executing...");
-        // TODO: Implement actual SFTP report transfer logic
-        return Task.CompletedTask;
+        await _reportTransferService.ProcessMatchedReportsAsync();
+        Log.Information("SftpReportTransferJob completed");
     }
 }
 
 public class FailedReportEmailJob : IFailedReportEmailJob
 {
-    public Task ExecuteAsync()
+    private readonly INotificationService _notificationService;
+
+    public FailedReportEmailJob(INotificationService notificationService)
+    {
+        _notificationService = notificationService;
+    }
+
+    public async Task ExecuteAsync()
     {
         Log.Information("FailedReportEmailJob executing...");
-        // TODO: Implement actual failed report email logic
-        return Task.CompletedTask;
+        await _notificationService.ProcessFailedAlertsAsync();
+        Log.Information("FailedReportEmailJob completed");
     }
 }
