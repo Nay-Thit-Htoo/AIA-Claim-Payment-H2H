@@ -7,4 +7,6 @@ public interface ISftpService
     string ConnectionId { get; }
     string ServerFQDN { get; }
     int Port { get; }
+    string Environment { get; }
+    bool IsHostKeyVerified { get; }
 }

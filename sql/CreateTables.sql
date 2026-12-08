@@ -243,15 +243,17 @@ VALUES
     ('JWT Audience', 'Auth:JwtAudience', 'ClaimsClient', 1, GETDATE(), GETDATE()),
     ('JWT Expiry Minutes', 'Auth:JwtExpiryMinutes', '60', 1, GETDATE(), GETDATE());
 
--- SFTP Configuration
+-- SFTP Configuration (Live & Test Environments)
 INSERT INTO dbo.ConfigSetting (Name, [Key], Value, IsActive, CreatedDate, UpdateDate)
 VALUES 
     ('SFTP Connection ID', 'Sftp:ConnectionId', 'SFTP_CONN_001', 1, GETDATE(), GETDATE()),
+    ('SFTP Environment', 'Sftp:Environment', 'Live', 1, GETDATE(), GETDATE()),
     ('SFTP Server FQDN', 'Sftp:ServerFQDN', 'localhost', 1, GETDATE(), GETDATE()),
     ('SFTP Port', 'Sftp:Port', '22', 1, GETDATE(), GETDATE()),
     ('SFTP Username', 'Sftp:Username', 'claimsuser', 1, GETDATE(), GETDATE()),
+    ('SFTP Customer Private Key Path', 'Sftp:CustomerPrivateKeyPath', '', 1, GETDATE(), GETDATE()),
     ('SFTP Connection Password', 'Sftp:ConnectionPassword', '', 1, GETDATE(), GETDATE()),
-    ('SFTP Public Key Path', 'Sftp:PublicKeyPath', '', 1, GETDATE(), GETDATE()),
+    ('SFTP Bank Host Public Key', 'Sftp:BankHostPublicKey', 'ssh-rsa ', 1, GETDATE(), GETDATE()),
     ('SFTP Remote Directory', 'Sftp:RemoteDirectory', '/uploads/reports/', 1, GETDATE(), GETDATE());
 
 -- PGP Configuration
