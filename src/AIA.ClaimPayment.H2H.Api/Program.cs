@@ -97,14 +97,11 @@ app.UseMiddleware<CorrelationIdMiddleware>();
 app.UseMiddleware<ExceptionMiddleware>();
 app.UseMiddleware<SwaggerBasicAuthMiddleware>();
 
-if (app.Environment.IsDevelopment())
+app.UseSwagger();
+app.UseSwaggerUI(c =>
 {
-    app.UseSwagger();
-    app.UseSwaggerUI(c =>
-    {
-        c.SwaggerEndpoint("/swagger/v1/swagger.json", "AIA Claim Payment H2H API v1");
-    });
-}
+    c.SwaggerEndpoint("/swagger/v1/swagger.json", "AIA Claim Payment H2H API v1");
+});
 
 app.UseHttpsRedirection();
 
