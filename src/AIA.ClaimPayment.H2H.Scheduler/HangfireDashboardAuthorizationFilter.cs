@@ -1,21 +1,25 @@
 using System.Text;
-using AIA.ClaimPayment.H2H.Application.Services;
 using AIA.ClaimPayment.H2H.Domain.Interfaces;
 using Hangfire.Dashboard;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace AIA.ClaimPayment.H2H.Scheduler;
 
 public class HangfireDashboardAuthorizationFilter : IDashboardAuthorizationFilter
 {
-    private readonly IConfigSettingService _configSettingService;
+    private readonly IServiceProvider _serviceProvider;
 
-    public HangfireDashboardAuthorizationFilter(IConfigSettingService configSettingService)
+    public HangfireDashboardAuthorizationFilter(IServiceProvider serviceProvider)
     {
-        _configSettingService = configSettingService;
+        _serviceProvider = serviceProvider;
     }
 
     public bool Authorize(DashboardContext context)
     {
+        // Create a scope to resolve scoped IConfigSettingService
+        using var scope = _serviceProvider.CreateScope();
+        var configSettingService = scope.ServiceProvider.GetRequiredService<IConfigSettingService>();
+
         var httpContext = context.GetHttpContext();
 
         var authHeader = httpContext.Request.Headers["Authorization"].FirstOrDefault();
@@ -39,8 +43,8 @@ public class HangfireDashboardAuthorizationFilter : IDashboardAuthorizationFilte
             var username = credentials.Substring(0, separatorIndex);
             var password = credentials.Substring(separatorIndex + 1);
 
-            var adminUsername = _configSettingService.GetValue("Auth:AdminUsername");
-            var adminPassword = _configSettingService.GetValue("Auth:AdminPassword");
+            var adminUsername = configSettingService.GetValue("Auth:AdminUsername");
+            var adminPassword = configSettingService.GetValue("Auth:AdminPassword");
 
             if (string.IsNullOrEmpty(adminUsername) || string.IsNullOrEmpty(adminPassword))
             {
