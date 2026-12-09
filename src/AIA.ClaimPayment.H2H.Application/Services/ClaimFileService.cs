@@ -19,7 +19,7 @@ public class ClaimFileService : IClaimFileService
         _excelReader = excelReader;
     }
 
-    public async Task<ClaimUploadResultDto> ImportClaimAsync(Stream fileStream, string fileName, string claimType, CancellationToken ct = default)
+    public async Task<ClaimUploadResultDto> ImportClaimAsync(Stream fileStream, string fileName, ClaimType claimType, CancellationToken ct = default)
     {
         var result = new ClaimUploadResultDto();
 
@@ -41,7 +41,7 @@ public class ClaimFileService : IClaimFileService
             int successCount = 0;
             int rejectCount = 0;
 
-            if (claimType.Equals("IL", StringComparison.OrdinalIgnoreCase))
+            if (claimType == ClaimType.IL)
             {
                 var rows = await _excelReader.ReadAsync<ILClaimRow>(fileStream, ct: ct);
                 claimFile.TotalCount = rows.Count;
@@ -61,7 +61,7 @@ public class ClaimFileService : IClaimFileService
                     }
                 }
             }
-            else if (claimType.Equals("CRM", StringComparison.OrdinalIgnoreCase))
+            else if (claimType == ClaimType.CRM)
             {
                 var rows = await _excelReader.ReadAsync<CRMClaimRow>(fileStream, ct: ct);
                 claimFile.TotalCount = rows.Count;
@@ -81,7 +81,7 @@ public class ClaimFileService : IClaimFileService
                     }
                 }
             }
-            else if (claimType.Equals("COAST", StringComparison.OrdinalIgnoreCase))
+            else if (claimType == ClaimType.COAST)
             {
                 var rows = await _excelReader.ReadAsync<COASTClaimRow>(fileStream, ct: ct);
                 claimFile.TotalCount = rows.Count;

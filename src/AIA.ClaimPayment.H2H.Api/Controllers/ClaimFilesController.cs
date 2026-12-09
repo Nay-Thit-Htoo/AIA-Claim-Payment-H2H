@@ -1,5 +1,6 @@
 using AIA.ClaimPayment.H2H.Application.Services;
 using AIA.ClaimPayment.H2H.Domain.DTOs;
+using AIA.ClaimPayment.H2H.Domain.Enums;
 using AIA.ClaimPayment.H2H.Domain.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -27,7 +28,7 @@ public class ClaimFilesController : ControllerBase
         }
 
         using var stream = file.OpenReadStream();
-        var result = await _claimFileService.ImportClaimAsync(stream, file.FileName, "IL");
+        var result = await _claimFileService.ImportClaimAsync(stream, file.FileName, ClaimType.IL);
 
         if (!result.IsSuccess)
         {
@@ -46,7 +47,7 @@ public class ClaimFilesController : ControllerBase
         }
 
         using var stream = file.OpenReadStream();
-        var result = await _claimFileService.ImportClaimAsync(stream, file.FileName, "CRM");
+        var result = await _claimFileService.ImportClaimAsync(stream, file.FileName, ClaimType.CRM);
 
         if (!result.IsSuccess)
         {
@@ -65,7 +66,7 @@ public class ClaimFilesController : ControllerBase
         }
 
         using var stream = file.OpenReadStream();
-        var result = await _claimFileService.ImportClaimAsync(stream, file.FileName, "COAST");
+        var result = await _claimFileService.ImportClaimAsync(stream, file.FileName, ClaimType.COAST);
 
         if (!result.IsSuccess)
         {
